@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURORA WAKE — a survey of the Veil Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hud">
+    <div id="title">✦ AURORA WAKE <span id="subtitle">— survey of the Veil Reach</span></div>
+    <div id="bars">
+      <div class="bar" title="Fuel — thrust burns it; refuel at the Waystation"><span class="barlabel">FUEL</span><div class="bartrack"><div id="fuelBar" class="barfill fuel"></div></div><span id="fuelNum" class="barnum">100</span></div>
+      <div class="bar" title="Hull — asteroids and solar flares damage it; repair at the Waystation"><span class="barlabel">HULL</span><div class="bartrack"><div id="hullBar" class="barfill hull"></div></div><span id="hullNum" class="barnum">100</span></div>
+    </div>
+    <div id="stats">
+      <span title="Credits — samples earn credits; fuel and repairs cost them">◈ <b id="credits">120</b> cr</span>
+      <span title="Samples collected">◆ <b id="samples">0</b>/15 samples</span>
+      <span title="Beacon Shards — one per world; five reignite the Veil Gate">⬢ <b id="shards">0</b>/5 shards</span>
+    </div>
+    <div id="buttons">
+      <button id="soundBtn" title="Sound on/off">🔊</button>
+      <button id="helpBtn" title="How to play">?</button>
+      <button id="restartBtn" title="Restart the survey">↺</button>
+    </div>
+  </div>
+  <div id="objective">📡 Objective: reach <b>Keth</b> and land — press <b>E</b> near a planet to land, <b>E</b> at the Waystation to dock.</div>
+  <div id="log"><div id="logTitle">— DISCOVERY LOG —</div><div id="logEntries"></div></div>
+  <div id="minimapWrap"><div id="minimapTitle">SECTOR MAP</div><canvas id="minimap" width="190" height="140"></canvas></div>
+  <div id="prompt"></div>
+  <div id="toast"></div>
+  <div id="help" class="hidden">
+    <h2>HOW TO PLAY</h2>
+    <p>You are <b>Captain Ilya Voss</b> of the survey ship <b>AURORA WAKE</b>, last ship of the
+    lost Meridian convoy. Chart five worlds, recover their <b>Beacon Shards</b>, and return to
+    the <b>Waystation</b> to reignite the Veil Gate and bring the convoy home.</p>
+    <p><b>ORBIT:</b> <b>W A S D</b> / arrows to thrust (burns fuel) · <b>E</b> near a planet to land ·
+    <b>E</b> near the Waystation to dock · click a planet to set a nav marker.</p>
+    <p><b>SURFACE:</b> <b>A / D</b> to drive the rover · <b>W</b> / <b>Space</b> to jump ·
+    collect <b>3 samples</b> per world to recover its Beacon Shard · avoid crater pits ·
+    <b>E</b> to return to orbit.</p>
+    <p><b>Survival:</b> asteroids and solar flares damage the hull. Samples earn 25 credits;
+    fuel costs 1 credit per unit, repairs 2 per unit. Fuel or hull at zero ends the survey.</p>
+    <p><button id="helpClose">BEGIN THE SURVEY</button></p>
+  </div>
+  <div id="endScreen" class="hidden">
+    <h2 id="endTitle">THE GATE IS LIT</h2>
+    <p id="endText"></p>
+    <div id="endStats"></div>
+    <p><button id="againBtn">SURVEY AGAIN</button></p>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

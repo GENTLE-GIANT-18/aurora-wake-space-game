@@ -1,0 +1,72 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #04060f; height: 100%; overflow: hidden; }
+body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #dfe8ff; }
+#wrap { position: relative; width: 1280px; height: 800px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 800px; background: #04060f; }
+#hud {
+  position: absolute; top: 0; left: 0; right: 0; height: 54px;
+  display: flex; align-items: center; gap: 18px; padding: 0 14px;
+  background: linear-gradient(180deg, rgba(4,8,20,.92), rgba(4,8,20,.55) 80%, transparent);
+  pointer-events: none;
+}
+#title { font-size: 20px; font-weight: 700; letter-spacing: 2px; color: #ffe9a8; text-shadow: 0 0 12px rgba(255,200,80,.6); white-space: nowrap; }
+#subtitle { font-size: 12px; font-weight: 400; letter-spacing: 1px; color: #9db4e8; }
+#bars { display: flex; gap: 14px; }
+.bar { display: flex; align-items: center; gap: 6px; }
+.barlabel { font-size: 11px; letter-spacing: 1px; color: #9db4e8; }
+.bartrack { width: 110px; height: 10px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); border-radius: 5px; overflow: hidden; }
+.barfill { height: 100%; transition: width .2s; }
+.barfill.fuel { background: linear-gradient(90deg, #ffb347, #ffd97a); }
+.barfill.hull { background: linear-gradient(90deg, #57c8ff, #9be8ff); }
+.barfill.low { background: linear-gradient(90deg, #ff5a5a, #ff9a5a); }
+.barnum { font-size: 12px; min-width: 26px; color: #fff; }
+#stats { display: flex; gap: 16px; font-size: 14px; margin-left: auto; }
+#stats b { color: #ffe9a8; }
+#buttons { display: flex; gap: 6px; pointer-events: auto; }
+#buttons button, #helpClose, #againBtn {
+  background: rgba(20,32,64,.85); color: #dfe8ff; border: 1px solid #4a6db3;
+  border-radius: 6px; cursor: pointer; font-size: 15px; padding: 5px 10px;
+}
+#buttons button:hover, #helpClose:hover, #againBtn:hover { background: #2a4a86; }
+#objective {
+  position: absolute; top: 58px; left: 14px; font-size: 13px; color: #cfe0ff;
+  background: rgba(6,12,28,.72); border: 1px solid rgba(120,160,255,.35); border-radius: 6px;
+  padding: 6px 10px; max-width: 620px;
+}
+#objective b { color: #ffe9a8; }
+#log {
+  position: absolute; top: 100px; right: 14px; width: 250px; max-height: 260px;
+  background: rgba(6,12,28,.72); border: 1px solid rgba(120,160,255,.35); border-radius: 6px;
+  padding: 8px 10px; font-size: 12px; line-height: 1.5; overflow: hidden;
+}
+#logTitle { font-size: 11px; letter-spacing: 2px; color: #9db4e8; margin-bottom: 4px; text-align: center; }
+#logEntries div { margin-bottom: 3px; }
+#logEntries .t { color: #7f95c4; }
+#logEntries .find { color: #ffe9a8; }
+#minimapWrap {
+  position: absolute; bottom: 14px; right: 14px; background: rgba(6,12,28,.78);
+  border: 1px solid rgba(120,160,255,.35); border-radius: 6px; padding: 5px;
+}
+#minimapTitle { font-size: 10px; letter-spacing: 2px; color: #9db4e8; text-align: center; }
+#prompt {
+  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+  font-size: 15px; color: #ffe9a8; background: rgba(6,12,28,.85);
+  border: 1px solid #ffb347; border-radius: 6px; padding: 8px 16px; display: none;
+  text-shadow: 0 0 8px rgba(255,180,60,.5);
+}
+#toast {
+  position: absolute; top: 150px; left: 50%; transform: translateX(-50%);
+  font-size: 17px; font-weight: 600; color: #fff; text-shadow: 0 0 10px rgba(120,180,255,.9);
+  opacity: 0; transition: opacity .4s; pointer-events: none; text-align: center;
+}
+#help, #endScreen {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 640px; background: rgba(6,12,30,.96); border: 1px solid #4a6db3; border-radius: 10px;
+  padding: 24px 28px; font-size: 14px; line-height: 1.65; z-index: 5;
+}
+#help h2, #endScreen h2 { color: #ffe9a8; letter-spacing: 2px; margin-bottom: 10px; text-align: center; }
+#help p, #endScreen p { margin-bottom: 10px; }
+#helpClose, #againBtn { display: block; margin: 12px auto 0; font-size: 15px; padding: 8px 22px; }
+#endStats { font-size: 15px; line-height: 1.8; text-align: center; color: #cfe0ff; }
+#endStats b { color: #ffe9a8; }
+.hidden { display: none !important; }
